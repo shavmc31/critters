@@ -393,3 +393,44 @@
     animation: none;
   }
 }
+
+.critter-scene {
+  transform: perspective(500px) rotateX(6deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(4px 6px 0 #0006);
+}
+
+.critter-wheel {
+  background: radial-gradient(circle at 35% 30%, #ffffff44, transparent 60%), repeating-conic-gradient(#94a3b833 0 10deg, transparent 10deg 45deg), #94a3b822;
+  filter: drop-shadow(4px 6px 0 #0007);
+}
+
+.critter-wheel::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 2px solid #e2e8f055;
+  border-radius: 50%;
+}
+
+.critter-hamster {
+  background: linear-gradient(135deg, #ffffff44 0%, transparent 45%, #00000055 100%), var(--critter-body);
+  box-shadow: inset 2px 2px 0 #ffffff44, inset -3px -3px 0 #00000033, 4px 5px 0 #0006;
+  filter: drop-shadow(3px 4px 0 #0005);
+}
+
+.critter-wheel-sleeping .critter-wheel {
+  filter: drop-shadow(4px 6px 0 #0005);
+}
+
+.critter-room {
+  box-shadow: 0 0 30px #22d3ee44, 10px 12px 0 #000, inset 0 0 40px #0008;
+}
+
+.critter-room-title {
+  text-shadow: 0 0 14px #22d3ee, 4px 4px 0 #0e7490, 6px 6px 0 #000;
+}
+
+.critter-name {
+  text-shadow: 2px 2px 0 #000, 4px 4px 0 #0006;
+}
