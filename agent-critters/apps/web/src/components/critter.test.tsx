@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe("Critter", () => {
-  test("a running agent boxes", () => {
+  test("a working agent runs on a wheel", () => {
     render(
       <Critter
         agent={{ id: "agent-1", name: "researcher", status: "running" }}
@@ -18,11 +18,11 @@ describe("Critter", () => {
     );
 
     expect(screen.getByText("researcher")).toBeTruthy();
-    expect(screen.getByText("Boxing · worker running")).toBeTruthy();
-    expect(screen.getByText("POW!")).toBeTruthy();
+    expect(screen.getByText("Running on wheel · worker running")).toBeTruthy();
+    expect(screen.getByText(">>")).toBeTruthy();
   });
 
-  test("a stopped agent is knocked down", () => {
+  test("a stopped agent sleeps at the bottom", () => {
     render(
       <Critter
         agent={{ id: "agent-2", name: "writer", status: "stopped" }}
@@ -31,7 +31,7 @@ describe("Critter", () => {
     );
 
     expect(screen.getByText("writer")).toBeTruthy();
-    expect(screen.getByText("Knocked down · worker stopped")).toBeTruthy();
-    expect(screen.getByText("★ ★")).toBeTruthy();
+    expect(screen.getByText("Sleeping at the bottom · worker stopped")).toBeTruthy();
+    expect(screen.getByText("Z z")).toBeTruthy();
   });
 });

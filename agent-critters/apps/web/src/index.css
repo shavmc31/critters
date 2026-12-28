@@ -11,17 +11,6 @@
   }
 }
 
-/*
- * Spinners and pulsing placeholders already say "loading" by their shape or accessible name, so they
- * hold still for a reader who asked for reduced motion.
- */
-@media (prefers-reduced-motion: reduce) {
-  .animate-pulse,
-  .animate-spin {
-    animation: none;
-  }
-}
-
 .critters-page {
   min-height: 100%;
   max-width: 72rem;
@@ -75,161 +64,233 @@
 
 .critter-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.critter-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
+.critter-room {
+  padding: 1.5rem;
   border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  background: #fff;
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   box-shadow: 0 4px 12px rgb(15 23 42 / 0.06);
+}
+
+.critter-room-title {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.critter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  text-align: center;
 }
 
 .critter-scene {
   position: relative;
   width: 7rem;
-  height: 5rem;
+  height: 5.5rem;
   flex: none;
 }
 
-.critter-body {
+.critter-wheel {
   position: absolute;
-  left: 1.5rem;
-  bottom: 0.5rem;
-  width: 3.5rem;
-  height: 2.5rem;
-  border: 2px solid #78350f;
+  left: 1rem;
+  bottom: 0.25rem;
+  width: 5rem;
+  height: 5rem;
+  border: 3px dashed #94a3b8;
+  border-radius: 50%;
+}
+
+.critter-wheel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #94a3b8;
+  transform: translate(-50%, -50%);
+}
+
+.critter-hamster {
+  position: absolute;
+  left: 2rem;
+  bottom: 0.75rem;
+  width: 3rem;
+  height: 2rem;
+  border: 2px solid var(--critter-detail);
   border-radius: 50% 50% 45% 45%;
-  background: #fbbf24;
+  background: var(--critter-body);
+}
+
+.critter-ear {
+  position: absolute;
+  top: -0.35rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--critter-detail);
+}
+
+.critter-ear-left {
+  left: 0.35rem;
+}
+
+.critter-ear-right {
+  right: 0.35rem;
 }
 
 .critter-eye {
   position: absolute;
-  top: 0.65rem;
-  width: 0.45rem;
-  height: 0.45rem;
+  top: 0.45rem;
+  width: 0.3rem;
+  height: 0.3rem;
   border-radius: 50%;
   background: #1e293b;
 }
 
 .critter-eye-left {
-  left: 0.85rem;
+  left: 0.65rem;
 }
 
 .critter-eye-right {
-  right: 0.85rem;
+  right: 0.65rem;
 }
 
-.critter-glove {
+.critter-nose {
   position: absolute;
-  top: 0.8rem;
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid #7f1d1d;
+  left: 50%;
+  top: 48%;
+  width: 0.3rem;
+  height: 0.3rem;
   border-radius: 50%;
-  background: #ef4444;
+  background: var(--critter-detail);
+  transform: translateX(-50%);
 }
 
-.critter-glove-left {
-  left: -0.35rem;
-}
-
-.critter-glove-right {
-  right: -0.35rem;
-}
-
-.critter-leg {
+.critter-tail {
   position: absolute;
-  bottom: -0.45rem;
-  width: 0.35rem;
-  height: 0.65rem;
+  right: -0.65rem;
+  bottom: 0.25rem;
+  width: 0.9rem;
+  height: 0.35rem;
   border-radius: 999px;
-  background: #78350f;
+  background: var(--critter-detail);
+  transform: rotate(-20deg);
 }
 
-.critter-leg-left {
-  left: 1rem;
-}
-
-.critter-leg-right {
-  right: 1rem;
-}
-
-.critter-boxing .critter-body {
-  animation: critter-boxing-bob 0.45s ease-in-out infinite alternate;
-}
-
-.critter-boxing .critter-glove-left {
-  animation: critter-punch-left 0.6s ease-in-out infinite;
-}
-
-.critter-boxing .critter-glove-right {
-  animation: critter-punch-right 0.6s ease-in-out infinite;
-}
-
-.critter-boxing .critter-leg-left {
-  animation: critter-step-left 0.6s ease-in-out infinite;
-}
-
-.critter-boxing .critter-leg-right {
-  animation: critter-step-right 0.6s ease-in-out infinite;
-}
-
-.critter-knocked-down .critter-body {
-  transform: rotate(72deg) translate(-0.4rem, 0.4rem);
-  background: #cbd5e1;
-  border-color: #64748b;
-}
-
-.critter-knocked-down .critter-eye {
-  top: 0.9rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  background: transparent;
-}
-
-.critter-knocked-down .critter-eye::before,
-.critter-knocked-down .critter-eye::after {
-  content: "";
+.critter-paw {
   position: absolute;
-  left: 0;
-  top: 0.25rem;
-  width: 0.55rem;
-  height: 2px;
-  background: #475569;
-  transform: rotate(45deg);
+  bottom: -0.25rem;
+  width: 0.4rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--critter-detail);
 }
 
-.critter-knocked-down .critter-eye::after {
-  transform: rotate(-45deg);
+.critter-paw-left {
+  left: 0.55rem;
 }
 
-.critter-burst {
+.critter-paw-right {
+  right: 0.55rem;
+}
+
+.critter-variant-0 {
+  --critter-body: #fbbf24;
+  --critter-detail: #78350f;
+}
+
+.critter-variant-1 {
+  --critter-body: #93c5fd;
+  --critter-detail: #1e3a8a;
+}
+
+.critter-variant-2 {
+  --critter-body: #86efac;
+  --critter-detail: #166534;
+}
+
+.critter-variant-3 {
+  --critter-body: #f0abfc;
+  --critter-detail: #86198f;
+}
+
+.critter-variant-1 .critter-ear {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.critter-variant-2 .critter-ear {
+  width: 0.25rem;
+  height: 0.8rem;
+  border-radius: 999px;
+}
+
+.critter-variant-3 .critter-ear {
+  clip-path: polygon(0 0, 100% 20%, 50% 100%);
+}
+
+.critter-wheel-running .critter-wheel {
+  animation: critter-wheel-spin 0.8s linear infinite;
+}
+
+.critter-wheel-running .critter-hamster {
+  animation: critter-hamster-run 0.3s ease-in-out infinite alternate;
+}
+
+.critter-wheel-running .critter-paw-left {
+  animation: critter-paw-left 0.3s ease-in-out infinite alternate;
+}
+
+.critter-wheel-running .critter-paw-right {
+  animation: critter-paw-right 0.3s ease-in-out infinite alternate;
+}
+
+.critter-wheel-speed {
   position: absolute;
   right: -0.25rem;
-  top: 0;
+  top: 0.25rem;
   color: #dc2626;
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 900;
-  transform: rotate(12deg);
-  animation: critter-pow 0.6s ease-in-out infinite;
+}
+
+.critter-wheel-sleeping .critter-wheel {
+  border-color: #cbd5e1;
+}
+
+.critter-wheel-sleeping .critter-hamster {
+  transform: rotate(70deg) translate(-0.3rem, 0.4rem);
+  opacity: 0.75;
+}
+
+.critter-wheel-sleeping .critter-eye {
+  top: 50%;
+  height: 2px;
+  border-radius: 0;
+  background: var(--critter-detail);
 }
 
 .critter-stars {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 0;
   color: #f59e0b;
-  font-size: 1.25rem;
-  letter-spacing: 0.2rem;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .critter-label {
@@ -254,72 +315,44 @@
   color: #94a3b8;
 }
 
-@keyframes critter-boxing-bob {
+@keyframes critter-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes critter-hamster-run {
   from {
-    transform: translateY(0) rotate(-4deg);
+    transform: translateY(0) rotate(-3deg);
   }
   to {
-    transform: translateY(-5px) rotate(4deg);
+    transform: translateY(-3px) rotate(3deg);
   }
 }
 
-@keyframes critter-punch-left {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(1.1rem);
-  }
-}
-
-@keyframes critter-punch-right {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-1.1rem);
-  }
-}
-
-@keyframes critter-step-left {
-  0%,
-  100% {
+@keyframes critter-paw-left {
+  from {
     transform: translateY(0);
   }
-  50% {
+  to {
     transform: translateY(-3px);
   }
 }
 
-@keyframes critter-step-right {
-  0%,
-  100% {
+@keyframes critter-paw-right {
+  from {
     transform: translateY(-3px);
   }
-  50% {
+  to {
     transform: translateY(0);
-  }
-}
-
-@keyframes critter-pow {
-  0%,
-  100% {
-    transform: rotate(12deg) scale(1);
-  }
-  50% {
-    transform: rotate(12deg) scale(1.15);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .critter-boxing .critter-body,
-  .critter-boxing .critter-glove-left,
-  .critter-boxing .critter-glove-right,
-  .critter-boxing .critter-leg-left,
-  .critter-boxing .critter-leg-right,
-  .critter-burst {
+  .critter-wheel-running .critter-wheel,
+  .critter-wheel-running .critter-hamster,
+  .critter-wheel-running .critter-paw-left,
+  .critter-wheel-running .critter-paw-right {
     animation: none;
   }
 }

@@ -5,36 +5,50 @@ interface CritterProps {
   index: number;
 }
 
+const variantFor = (id: string): number => {
+  let hash = 0;
+  for (const character of id) {
+    hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  }
+  return hash % 4;
+};
+
 export const Critter = ({ agent, index }: CritterProps) => {
-  const boxing = agent.status === "running";
+  const working = agent.status === "running";
+  const variant = variantFor(agent.id);
 
   return (
-    <li className="critter-card">
+    <li className="critter-item">
       <div
-        className={`critter-scene ${boxing ? "critter-boxing" : "critter-knocked-down"}`}
+        className={`critter-scene critter-variant-${variant} ${working ? "critter-wheel-running" : "critter-wheel-sleeping"}`}
         aria-hidden="true"
       >
+        <div className="critter-wheel" />
         <div
-          className="critter-body"
+          className="critter-hamster"
           style={{ animationDelay: `${index * 90}ms` }}
         >
+          <span className="critter-ear critter-ear-left" />
+          <span className="critter-ear critter-ear-right" />
           <span className="critter-eye critter-eye-left" />
           <span className="critter-eye critter-eye-right" />
-          <span className="critter-glove critter-glove-left" />
-          <span className="critter-glove critter-glove-right" />
-          <span className="critter-leg critter-leg-left" />
-          <span className="critter-leg critter-leg-right" />
+          <span className="critter-nose" />
+          <span className="critter-tail" />
+          <span className="critter-paw critter-paw-left" />
+          <span className="critter-paw critter-paw-right" />
         </div>
-        {boxing ? (
-          <span className="critter-burst">POW!</span>
+        {working ? (
+          <span className="critter-wheel-speed">&gt;&gt;</span>
         ) : (
-          <span className="critter-stars">★ ★</span>
+          <span className="critter-stars">Z z</span>
         )}
       </div>
       <div className="critter-label">
         <p className="critter-name">{agent.name}</p>
         <p className="critter-status">
-          {boxing ? "Boxing · worker running" : "Knocked down · worker stopped"}
+          {working
+            ? "Running on wheel · worker running"
+            : "Sleeping at the bottom · worker stopped"}
         </p>
       </div>
     </li>

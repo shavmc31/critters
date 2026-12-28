@@ -13,7 +13,7 @@ export const CritterDashboard = ({ appName }: { appName: string }) => {
         <p className="critters-eyebrow">Agent arena</p>
         <h1 className="critters-title">{appName}</h1>
         <p className="critters-subtitle">
-          Running agents box. Stopped agents get knocked down.
+          Working critters run on wheels. Stopped critters sleep at the bottom.
         </p>
       </header>
 
@@ -33,11 +33,14 @@ export const CritterDashboard = ({ appName }: { appName: string }) => {
           <p>Deploy or serve an agent in this workspace, then refresh.</p>
         </div>
       ) : (
-        <ul className="critter-grid">
-          {agents.map((agent, index) => (
-            <Critter key={agent.id} agent={agent} index={index} />
-          ))}
-        </ul>
+        <section className="critter-room" aria-label="Agent room">
+          <h2 className="critter-room-title">Agent room</h2>
+          <ul className="critter-grid">
+            {agents.map((agent, index) => (
+              <Critter key={agent.id} agent={agent} index={index} />
+            ))}
+          </ul>
+        </section>
       )}
 
       <p className="critters-note">
