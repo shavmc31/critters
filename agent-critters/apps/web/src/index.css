@@ -8,7 +8,7 @@
 
   body {
     @apply antialiased;
-    background: #0f172a;
+    background: #111827;
   }
 }
 
@@ -20,9 +20,12 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+  background-color: #111827;
+  background-image: radial-gradient(#fbbf2422 1px, transparent 1px);
+  background-size: 32px 32px;
   color: #f8fafc;
   font-family: "Courier New", monospace;
+  image-rendering: pixelated;
 }
 
 .critters-header {
@@ -32,30 +35,30 @@
 .critters-eyebrow {
   color: #fbbf24;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-shadow: 0 0 8px #f59e0b;
+  text-shadow: 2px 2px 0 #2b1a12;
 }
 
 .critters-title {
   margin-top: 0.25rem;
   font-size: 2.25rem;
   font-weight: 900;
-  color: #f8fafc;
-  text-shadow: 3px 3px 0 #000;
+  color: #ffd166;
+  text-shadow: 3px 3px 0 #2b1a12;
 }
 
 .critters-subtitle {
   margin-top: 0.5rem;
-  color: #94a3b8;
+  color: #d6c7b8;
 }
 
 .critters-message,
 .critters-empty {
   margin: auto;
   text-align: center;
-  color: #cbd5e1;
+  color: #f3e9d2;
 }
 
 .critters-error {
@@ -65,7 +68,7 @@
 .critters-note {
   text-align: center;
   font-size: 0.8rem;
-  color: #64748b;
+  color: #a89f91;
 }
 
 .critter-rooms {
@@ -78,10 +81,11 @@
   position: relative;
   overflow: hidden;
   padding: 1.5rem;
-  border: 3px solid #22d3ee;
-  border-radius: 0.5rem;
-  background: linear-gradient(180deg, #111827 0%, #020617 100%);
-  box-shadow: 0 0 20px #22d3ee33, 6px 6px 0 #000;
+  border: 4px solid #2b1a12;
+  border-radius: 0;
+  background: repeating-linear-gradient(0deg, #6b4226 0 24px, #4e2f1b 24px 26px);
+  box-shadow: 8px 8px 0 #000, inset 0 0 0 4px #8b5a2b;
+  image-rendering: pixelated;
 }
 
 .critter-room::before {
@@ -91,18 +95,19 @@
   right: -20%;
   bottom: -10%;
   height: 45%;
-  background: repeating-linear-gradient(90deg, #22d3ee22 0 2px, transparent 2px 40px), repeating-linear-gradient(0deg, #22d3ee22 0 2px, transparent 2px 40px);
+  background: repeating-conic-gradient(#8b5a2b 0 25%, #a06a35 0 50%) 0 0 / 32px 32px;
   transform: perspective(300px) rotateX(55deg);
   transform-origin: bottom;
-  opacity: 0.5;
+  opacity: 0.65;
   pointer-events: none;
+  image-rendering: pixelated;
 }
 
 .critter-room::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 4px);
+  background: repeating-linear-gradient(0deg, #00000018 0 2px, transparent 2px 4px);
   pointer-events: none;
 }
 
@@ -113,8 +118,8 @@
   text-align: center;
   font-size: 1.5rem;
   font-weight: 900;
-  color: #67e8f9;
-  text-shadow: 0 0 10px #22d3ee, 3px 3px 0 #0e7490;
+  color: #ffd166;
+  text-shadow: 3px 3px 0 #2b1a12;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -145,6 +150,7 @@
   height: 5.5rem;
   flex: none;
   image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0 #0006);
 }
 
 .critter-wheel {
@@ -153,9 +159,18 @@
   bottom: 0.25rem;
   width: 5rem;
   height: 5rem;
-  border: 4px solid #94a3b8;
+  border: 4px solid #4b5563;
   clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
-  background: repeating-conic-gradient(#94a3b833 0 10deg, transparent 10deg 45deg);
+  background: repeating-conic-gradient(#d1d5db 0 15deg, transparent 15deg 45deg);
+  box-shadow: 4px 4px 0 #0006;
+}
+
+.critter-wheel::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 3px solid #f3f4f6;
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
 }
 
 .critter-wheel::after {
@@ -165,7 +180,7 @@
   top: 50%;
   width: 0.75rem;
   height: 0.75rem;
-  background: #e2e8f0;
+  background: #f3f4f6;
   transform: translate(-50%, -50%);
   clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
 }
@@ -177,9 +192,9 @@
   width: 3rem;
   height: 2rem;
   border: 3px solid var(--critter-detail);
-  clip-path: polygon(10% 0, 90% 0, 100% 20%, 100% 80%, 90% 100%, 10% 100%, 0 80%, 0 20%);
+  clip-path: polygon(0 20%, 20% 0, 80% 0, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0 80%);
   background: var(--critter-body);
-  box-shadow: 4px 4px 0 #0005;
+  box-shadow: inset 4px 4px 0 #ffffff33, inset -4px -4px 0 #00000033, 4px 4px 0 #0006;
 }
 
 .critter-ear {
@@ -200,18 +215,29 @@
 
 .critter-eye {
   position: absolute;
-  top: 0.45rem;
-  width: 0.35rem;
-  height: 0.35rem;
+  top: 0.4rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--critter-detail);
+  background: #fff;
+}
+
+.critter-eye::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 25%;
+  width: 40%;
+  height: 40%;
   background: #020617;
 }
 
 .critter-eye-left {
-  left: 0.65rem;
+  left: 0.55rem;
 }
 
 .critter-eye-right {
-  right: 0.65rem;
+  right: 0.55rem;
 }
 
 .critter-nose {
@@ -256,18 +282,18 @@
 }
 
 .critter-variant-1 {
-  --critter-body: #60a5fa;
-  --critter-detail: #1e3a8a;
+  --critter-body: #d97706;
+  --critter-detail: #7c2d12;
 }
 
 .critter-variant-2 {
-  --critter-body: #34d399;
-  --critter-detail: #166534;
+  --critter-body: #9ca3af;
+  --critter-detail: #374151;
 }
 
 .critter-variant-3 {
-  --critter-body: #c084fc;
-  --critter-detail: #86198f;
+  --critter-body: #fde68a;
+  --critter-detail: #92400e;
 }
 
 .critter-variant-1 .critter-ear {
@@ -284,19 +310,19 @@
 }
 
 .critter-wheel-running .critter-wheel {
-  animation: critter-wheel-spin 0.8s linear infinite;
+  animation: critter-wheel-spin 0.8s steps(8) infinite;
 }
 
 .critter-wheel-running .critter-hamster {
-  animation: critter-hamster-run 0.3s ease-in-out infinite alternate;
+  animation: critter-hamster-run 0.3s steps(2) infinite alternate;
 }
 
 .critter-wheel-running .critter-paw-left {
-  animation: critter-paw-left 0.3s ease-in-out infinite alternate;
+  animation: critter-paw-left 0.3s steps(2) infinite alternate;
 }
 
 .critter-wheel-running .critter-paw-right {
-  animation: critter-paw-right 0.3s ease-in-out infinite alternate;
+  animation: critter-paw-right 0.3s steps(2) infinite alternate;
 }
 
 .critter-wheel-speed {
@@ -306,12 +332,12 @@
   color: #f87171;
   font-size: 1.25rem;
   font-weight: 900;
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: 2px 2px 0 #2b1a12;
 }
 
 .critter-wheel-sleeping .critter-wheel {
-  border-color: #475569;
-  background: repeating-conic-gradient(#47556933 0 10deg, transparent 10deg 45deg);
+  border-color: #6b7280;
+  background: repeating-conic-gradient(#9ca3af 0 15deg, transparent 15deg 45deg);
 }
 
 .critter-wheel-sleeping .critter-hamster {
@@ -322,17 +348,22 @@
 .critter-wheel-sleeping .critter-eye {
   top: 50%;
   height: 3px;
+  border: 0;
   background: var(--critter-detail);
+}
+
+.critter-wheel-sleeping .critter-eye::after {
+  display: none;
 }
 
 .critter-stars {
   position: absolute;
   right: 0;
   top: 0;
-  color: #fbbf24;
+  color: #ffd166;
   font-size: 1rem;
   font-weight: 900;
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: 2px 2px 0 #2b1a12;
 }
 
 .critter-label {
@@ -341,15 +372,15 @@
 
 .critter-name {
   font-weight: 900;
-  color: #f8fafc;
+  color: #fff7ed;
   overflow-wrap: anywhere;
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: 2px 2px 0 #2b1a12;
 }
 
 .critter-status {
   margin-top: 0.25rem;
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #d6c7b8;
 }
 
 @keyframes critter-wheel-spin {
@@ -392,45 +423,4 @@
   .critter-wheel-running .critter-paw-right {
     animation: none;
   }
-}
-
-.critter-scene {
-  transform: perspective(500px) rotateX(6deg);
-  transform-style: preserve-3d;
-  filter: drop-shadow(4px 6px 0 #0006);
-}
-
-.critter-wheel {
-  background: radial-gradient(circle at 35% 30%, #ffffff44, transparent 60%), repeating-conic-gradient(#94a3b833 0 10deg, transparent 10deg 45deg), #94a3b822;
-  filter: drop-shadow(4px 6px 0 #0007);
-}
-
-.critter-wheel::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border: 2px solid #e2e8f055;
-  border-radius: 50%;
-}
-
-.critter-hamster {
-  background: linear-gradient(135deg, #ffffff44 0%, transparent 45%, #00000055 100%), var(--critter-body);
-  box-shadow: inset 2px 2px 0 #ffffff44, inset -3px -3px 0 #00000033, 4px 5px 0 #0006;
-  filter: drop-shadow(3px 4px 0 #0005);
-}
-
-.critter-wheel-sleeping .critter-wheel {
-  filter: drop-shadow(4px 6px 0 #0005);
-}
-
-.critter-room {
-  box-shadow: 0 0 30px #22d3ee44, 10px 12px 0 #000, inset 0 0 40px #0008;
-}
-
-.critter-room-title {
-  text-shadow: 0 0 14px #22d3ee, 4px 4px 0 #0e7490, 6px 6px 0 #000;
-}
-
-.critter-name {
-  text-shadow: 2px 2px 0 #000, 4px 4px 0 #0006;
 }
