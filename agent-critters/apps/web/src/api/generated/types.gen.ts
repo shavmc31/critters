@@ -5,6 +5,38 @@ export type ClientOptions = {
 };
 
 /**
+ * Critter
+ */
+export type Critter = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Status
+     */
+    status: 'running' | 'stopped';
+};
+
+/**
+ * CrittersResponse
+ */
+export type CrittersResponse = {
+    /**
+     * Agents
+     */
+    agents: Array<Critter>;
+    /**
+     * Error
+     */
+    error?: string | null;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -53,3 +85,19 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type ListCrittersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/critters';
+};
+
+export type ListCrittersResponses = {
+    /**
+     * Successful Response
+     */
+    200: CrittersResponse;
+};
+
+export type ListCrittersResponse = ListCrittersResponses[keyof ListCrittersResponses];
