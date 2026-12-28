@@ -17,6 +17,10 @@ export type Critter = {
      */
     name: string;
     /**
+     * Project
+     */
+    project: string;
+    /**
      * Status
      */
     status: 'running' | 'stopped';

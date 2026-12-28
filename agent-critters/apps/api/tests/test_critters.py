@@ -26,6 +26,7 @@ def test_as_critter_maps_worker_status() -> None:
     stopped = as_critter(make_agent(name="writer", active=False))
 
     assert running.name == "researcher"
+    assert running.project == "project-workflow"
     assert running.status == "running"
     assert stopped.name == "writer"
     assert stopped.status == "stopped"
@@ -68,7 +69,7 @@ def test_fetch_critters_filters_and_paginates(monkeypatch) -> None:
 
 def test_list_critters_returns_agents(monkeypatch, client: TestClient) -> None:
     async def fake_fetch() -> list[Critter]:
-        return [Critter(id="agent-1", name="researcher", status="running")]
+        return [Critter(id="agent-1", name="researcher", project="project-workflow", status="running")]
 
     monkeypatch.setattr(critters_module, "mistral_credential_configured", lambda: True)
     monkeypatch.setattr(critters_module, "fetch_critters", fake_fetch)
@@ -77,7 +78,7 @@ def test_list_critters_returns_agents(monkeypatch, client: TestClient) -> None:
 
     assert response.status_code == 200
     assert response.json() == {
-        "agents": [{"id": "agent-1", "name": "researcher", "status": "running"}],
+        "agents": [{"id": "agent-1", "name": "researcher", "project": "project-workflow", "status": "running"}],
         "error": None,
     }
 

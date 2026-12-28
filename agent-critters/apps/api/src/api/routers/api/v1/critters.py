@@ -21,6 +21,7 @@ router = APIRouter()
 class Critter(BaseModel):
     id: str
     name: str
+    project: str
     status: Literal["running", "stopped"]
 
 
@@ -33,6 +34,7 @@ def as_critter(agent: AgentResponse) -> Critter:
     return Critter(
         id=str(agent.agent_id),
         name=agent.agent_name,
+        project=agent.workflow_name or "Agent room",
         status="running" if agent.is_active else "stopped",
     )
 

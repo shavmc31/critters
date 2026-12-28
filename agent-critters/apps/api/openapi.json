@@ -11,6 +11,10 @@
             "title": "Name",
             "type": "string"
           },
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
           "status": {
             "enum": [
               "running",
@@ -23,6 +27,7 @@
         "required": [
           "id",
           "name",
+          "project",
           "status"
         ],
         "title": "Critter",

@@ -6,14 +6,20 @@ import { crittersQuery } from "@/critters";
 export const CritterDashboard = ({ appName }: { appName: string }) => {
   const { data, error, isLoading } = useQuery(crittersQuery);
   const agents = data?.agents ?? [];
+  const rooms = new Map<string, typeof agents>();
+
+  for (const agent of agents) {
+    const project = agent.project || "Agent room";
+    rooms.set(project, [...(rooms.get(project) ?? []), agent]);
+  }
 
   return (
     <main className="critters-page">
       <header className="critters-header">
-        <p className="critters-eyebrow">Agent arena</p>
+        <p className="critters-eyebrow">Agent arcade</p>
         <h1 className="critters-title">{appName}</h1>
         <p className="critters-subtitle">
-          Working critters run on wheels. Stopped critters sleep at the bottom.
+          Each project gets its own room. Working critters run on wheels; stopped critters sleep at the bottom.
         </p>
       </header>
 
@@ -33,14 +39,18 @@ export const CritterDashboard = ({ appName }: { appName: string }) => {
           <p>Deploy or serve an agent in this workspace, then refresh.</p>
         </div>
       ) : (
-        <section className="critter-room" aria-label="Agent room">
-          <h2 className="critter-room-title">Agent room</h2>
-          <ul className="critter-grid">
-            {agents.map((agent, index) => (
-              <Critter key={agent.id} agent={agent} index={index} />
-            ))}
-          </ul>
-        </section>
+        <div className="critter-rooms">
+          {Array.from(rooms.entries()).map(([project, roomAgents]) => (
+            <section className="critter-room" key={project} aria-label={`${project} room`}>
+              <h2 className="critter-room-title">{project}</h2>
+              <ul className="critter-grid">
+                {roomAgents.map((agent, index) => (
+                  <Critter key={agent.id} agent={agent} index={index} />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       )}
 
       <p className="critters-note">

@@ -3,7 +3,7 @@ a place for my agents to show if they are working etc
 
 ## Agent Critters
 
-A local dashboard shows deployed agents as whimsical hamster/gerbil critters in one shared room. Working critters run on wheels; stopped critters sleep at the bottom.
+A local dashboard shows deployed agents as whimsical hamster/gerbil critters in project-named arcade rooms. Agents with the same workflow/project share a room. Working critters run on wheels; stopped critters sleep at the bottom.
 
 ```bash
 cd agent-critters

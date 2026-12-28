@@ -8,6 +8,7 @@
 
   body {
     @apply antialiased;
+    background: #0f172a;
   }
 }
 
@@ -19,7 +20,9 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  background: linear-gradient(180deg, #fff7ed 0%, #f8fafc 100%);
+  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+  color: #f8fafc;
+  font-family: "Courier New", monospace;
 }
 
 .critters-header {
@@ -27,64 +30,104 @@
 }
 
 .critters-eyebrow {
-  color: #c2410c;
+  color: #fbbf24;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-shadow: 0 0 8px #f59e0b;
 }
 
 .critters-title {
   margin-top: 0.25rem;
   font-size: 2.25rem;
-  font-weight: 800;
-  color: #1e293b;
+  font-weight: 900;
+  color: #f8fafc;
+  text-shadow: 3px 3px 0 #000;
 }
 
 .critters-subtitle {
   margin-top: 0.5rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .critters-message,
 .critters-empty {
   margin: auto;
   text-align: center;
-  color: #475569;
+  color: #cbd5e1;
 }
 
 .critters-error {
-  color: #b91c1c;
+  color: #fca5a5;
 }
 
-.critters-empty p + p {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
+.critters-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.critter-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.critter-room {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 3px solid #22d3ee;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, #111827 0%, #020617 100%);
+  box-shadow: 0 0 20px #22d3ee33, 6px 6px 0 #000;
+}
+
+.critter-room::before {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -10%;
+  height: 45%;
+  background: repeating-linear-gradient(90deg, #22d3ee22 0 2px, transparent 2px 40px), repeating-linear-gradient(0deg, #22d3ee22 0 2px, transparent 2px 40px);
+  transform: perspective(300px) rotateX(55deg);
+  transform-origin: bottom;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.critter-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.critter-room-title {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #67e8f9;
+  text-shadow: 0 0 10px #22d3ee, 3px 3px 0 #0e7490;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .critter-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.critter-room {
-  padding: 1.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.5rem;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  box-shadow: 0 4px 12px rgb(15 23 42 / 0.06);
-}
-
-.critter-room-title {
-  margin-bottom: 1rem;
-  text-align: center;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #1e293b;
 }
 
 .critter-item {
@@ -101,6 +144,7 @@
   width: 7rem;
   height: 5.5rem;
   flex: none;
+  image-rendering: pixelated;
 }
 
 .critter-wheel {
@@ -109,8 +153,9 @@
   bottom: 0.25rem;
   width: 5rem;
   height: 5rem;
-  border: 3px dashed #94a3b8;
-  border-radius: 50%;
+  border: 4px solid #94a3b8;
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  background: repeating-conic-gradient(#94a3b833 0 10deg, transparent 10deg 45deg);
 }
 
 .critter-wheel::after {
@@ -118,11 +163,11 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #94a3b8;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: #e2e8f0;
   transform: translate(-50%, -50%);
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
 }
 
 .critter-hamster {
@@ -131,9 +176,10 @@
   bottom: 0.75rem;
   width: 3rem;
   height: 2rem;
-  border: 2px solid var(--critter-detail);
-  border-radius: 50% 50% 45% 45%;
+  border: 3px solid var(--critter-detail);
+  clip-path: polygon(10% 0, 90% 0, 100% 20%, 100% 80%, 90% 100%, 10% 100%, 0 80%, 0 20%);
   background: var(--critter-body);
+  box-shadow: 4px 4px 0 #0005;
 }
 
 .critter-ear {
@@ -141,7 +187,6 @@
   top: -0.35rem;
   width: 0.75rem;
   height: 0.75rem;
-  border-radius: 50%;
   background: var(--critter-detail);
 }
 
@@ -156,10 +201,9 @@
 .critter-eye {
   position: absolute;
   top: 0.45rem;
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
-  background: #1e293b;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: #020617;
 }
 
 .critter-eye-left {
@@ -174,9 +218,8 @@
   position: absolute;
   left: 50%;
   top: 48%;
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
+  width: 0.35rem;
+  height: 0.35rem;
   background: var(--critter-detail);
   transform: translateX(-50%);
 }
@@ -187,7 +230,6 @@
   bottom: 0.25rem;
   width: 0.9rem;
   height: 0.35rem;
-  border-radius: 999px;
   background: var(--critter-detail);
   transform: rotate(-20deg);
 }
@@ -197,7 +239,6 @@
   bottom: -0.25rem;
   width: 0.4rem;
   height: 0.55rem;
-  border-radius: 999px;
   background: var(--critter-detail);
 }
 
@@ -215,17 +256,17 @@
 }
 
 .critter-variant-1 {
-  --critter-body: #93c5fd;
+  --critter-body: #60a5fa;
   --critter-detail: #1e3a8a;
 }
 
 .critter-variant-2 {
-  --critter-body: #86efac;
+  --critter-body: #34d399;
   --critter-detail: #166534;
 }
 
 .critter-variant-3 {
-  --critter-body: #f0abfc;
+  --critter-body: #c084fc;
   --critter-detail: #86198f;
 }
 
@@ -236,7 +277,6 @@
 .critter-variant-2 .critter-ear {
   width: 0.25rem;
   height: 0.8rem;
-  border-radius: 999px;
 }
 
 .critter-variant-3 .critter-ear {
@@ -263,24 +303,25 @@
   position: absolute;
   right: -0.25rem;
   top: 0.25rem;
-  color: #dc2626;
+  color: #f87171;
   font-size: 1.25rem;
   font-weight: 900;
+  text-shadow: 2px 2px 0 #000;
 }
 
 .critter-wheel-sleeping .critter-wheel {
-  border-color: #cbd5e1;
+  border-color: #475569;
+  background: repeating-conic-gradient(#47556933 0 10deg, transparent 10deg 45deg);
 }
 
 .critter-wheel-sleeping .critter-hamster {
-  transform: rotate(70deg) translate(-0.3rem, 0.4rem);
-  opacity: 0.75;
+  transform: rotate(65deg) translate(-0.3rem, 0.4rem);
+  opacity: 0.8;
 }
 
 .critter-wheel-sleeping .critter-eye {
   top: 50%;
-  height: 2px;
-  border-radius: 0;
+  height: 3px;
   background: var(--critter-detail);
 }
 
@@ -288,9 +329,10 @@
   position: absolute;
   right: 0;
   top: 0;
-  color: #f59e0b;
+  color: #fbbf24;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 900;
+  text-shadow: 2px 2px 0 #000;
 }
 
 .critter-label {
@@ -298,19 +340,14 @@
 }
 
 .critter-name {
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 900;
+  color: #f8fafc;
   overflow-wrap: anywhere;
+  text-shadow: 2px 2px 0 #000;
 }
 
 .critter-status {
   margin-top: 0.25rem;
-  font-size: 0.8rem;
-  color: #64748b;
-}
-
-.critters-note {
-  text-align: center;
   font-size: 0.8rem;
   color: #94a3b8;
 }
